@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピックルボールができる施設｜地図と一覧で探す（大阪府）</title>
+<meta name="description" content="ピックルボールができる施設を地図と一覧で紹介。料金、屋内・屋外、専用コートかどうか、レンタルの有無、予約の取りやすさを比べられます。現在は大阪府を掲載中。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d4f23a' stroke='%230d3b2e' stroke-width='2'/%3E%3Cg fill='%230d3b2e'%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3Ccircle cx='16' cy='17' r='2'/%3E%3Ccircle cx='10' cy='20' r='2'/%3E%3Ccircle cx='22' cy='21' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css?v=20261212d">
+<link rel="stylesheet" href="css/facilities.css?v=20261211">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">いちばんわかりやすい <b>ピックルボール</b> のルール</a>
+  <nav class="gnav" aria-label="メニュー">
+    <a href="index.html#rules">ルール</a>
+    <a href="index.html#sheet">まとめ画像</a>
+    <a href="index.html#soon">さあ、はじめよう<small>（施設・道具）</small></a>
+  </nav>
+</header>
+
+<main class="fac-page">
+  <section class="fac-hero">
+    <span class="label">施設を探す</span>
+    <h1>ピックルボールができる施設</h1>
+    <p>料金、屋内・屋外、専用コートかどうか、道具のレンタル、予約の取りやすさで比べられます。<br>現在は大阪府のみ掲載しています。ほかの都道府県は随時追加予定です。</p>
+  </section>
+
+  <section class="fac-tools" aria-label="絞り込み">
+    <label>都道府県
+      <select id="pref">
+        <option value="osaka" selected>大阪府</option>
+        <option disabled>京都府（準備中）</option>
+        <option disabled>兵庫県（準備中）</option>
+        <option disabled>東京都（準備中）</option>
+        <option disabled>ほかの都道府県も随時追加予定</option>
+      </select>
+    </label>
+    <label>種類
+      <select id="fKind">
+        <option value="all">すべて</option>
+        <option value="court">コート貸切</option>
+        <option value="lesson">体験会・教室</option>
+      </select>
+    </label>
+    <label>屋内/屋外
+      <select id="fPlace">
+        <option value="all">すべて</option>
+        <option value="屋内">屋内あり</option>
+        <option value="屋外">屋外あり</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="fRental"> レンタルあり</label>
+    <p class="ease-legend"><b>取りやすさ</b><span class="ease e3">◎ とりやすい</span><span class="ease e2">○ ふつう</span><span class="ease e1">△ 日が限られる</span></p>
+  </section>
+
+  <div id="facMap" class="fac-map" role="region" aria-label="施設の地図"></div>
+
+  <p class="fac-count" id="facCount"></p>
+  <div class="fac-list" id="facList"></div>
+
+  <p class="fac-note">※ 掲載内容は2026年12月時点で各施設の案内や紹介サイトに載っていた情報をもとにした仮のものです。料金・営業日・予約方法は変わることがあるので、利用前に必ず施設の公式情報をご確認ください。地図の位置はおおよそです。<br>※「取りやすさ」は、営業日の多さと予約のしやすさをもとにした目安です。大阪では、週に1回・月に数回だけ開催という場所も多くあります。</p>
+</main>
+
+<footer class="site-footer">
+  <p class="logo-sm">いちばんわかりやすい <b>ピックルボール</b> のルール</p>
+  <p>文・図：<span id="author">Mt.Bedy</span>　／　最終更新：2026年12月</p>
+  <p class="small">施設情報の追加・修正があれば教えてください（お問い合わせフォーム準備中）。</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/facilities.js?v=20261211"></script>
+</body>
+</html>

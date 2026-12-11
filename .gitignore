@@ -1,0 +1,5 @@
+# 公開しないもの
+*.pptx
+~$*
+prototypes/
+.claude/
