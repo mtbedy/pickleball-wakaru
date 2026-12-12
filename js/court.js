@@ -289,85 +289,153 @@
   };
 
   /* ---------- 1ゲーム通しのシナリオを自動で作る ---------- */
-  function genGame(seed) {
-    let s = seed >>> 0;
-    const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    const pick = (arr, w) => { let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < arr.length; i++) { r -= w[i]; if (r <= 0) return arr[i]; } return arr[arr.length - 1]; };
-    const BX = { A: -1, B: 45 }, DIR = { A: 1, B: -1 };
-    const RIGHT_Y = { A: 5, B: 15 }, LEFT_Y = { A: 15, B: 5 };
-    const right = { A: 'A1', B: 'B1' }, left = { A: 'A2', B: 'B2' };
-    const other = t => t === 'A' ? 'B' : 'A';
-    const sc = { A: 0, B: 0 };
-    let serving = 'A', num = 2, server = 'A1';
-    const steps = [];
-    const sideY = (team, p) => right[team] === p ? RIGHT_Y[team] : LEFT_Y[team];
+  /* ---------- おさらい：ゲームの流れで見てみよう ----------
+     解説した順に、章ごとに2〜3ポイントずつ決まった展開で流す。
+     chapter … 章の始まり（切り替えボタンに出る名前）。章の始まりは snap で全員の位置を一気に置く */
+  const KL = [['kA','info'],['kB','info']];
+  const GAME = { start: DEF, ballAt: [0,5,1.5], loop: true, courtLabels: true, badges: { A1: '偶', A2: '奇', B1: '偶', B2: '奇' }, steps: [
+    /* ① サーブとコール */
+    { chapter: '① サーブとコール', snap: true, pl: { A1: [-1,5], A2: [-1,15], B1: [45,15], B2: [30.5,5] }, ballAt: [0,5,1.5],
+      score: [0,0,2,'A'], tags: { A1: 'サーバー' }, marks: [], hl: [], d: 2600,
+      cap: 'おさらい① サーブとコール（→ 02・03）　ゲームは「0-0-2」から始まる' },
+    { marks: [call('A1','0-0-2')], cap: 'サーバーが点数をコールしてから、下から打って対角へサーブ', d: 1900 },
+    { marks: [], ball: [[0,5,1.5],[36,15,0],7], d: 1100 },
+    { ball: [[36,15,0],[42,15.3,1.6],2.2], d: 420, pl: { B1: [43,15.3] } },
+    { ball: [[42,15.3,1.6],[22,12,1.5],3], d: 800 },
+    { ball: [[22,12,1.5],[23.5,12,0],.3], d: 450, marks: [{ at: [22,12], t: '✕ ネット', c: 'ng' }] },
+    { score: [1,0,2,'A'], marks: [{ at: [9,10], t: 'サーブ側の得点', c: 'ok' }], cap: 'レシーブがネット → サーブ側に1点', d: 1800 },
+    { pl: { A1: [-1,15], A2: [-1,5], B1: [30.5,15], B2: [45,5] }, ballAt: [0,15,1.5], marks: [], d: 2800,
+      cap: '得点したので、サーバーはパートナーと左右を入れ替わる。レシーブ側は左右そのまま（受ける人が後ろ）' },
+    { marks: [call('A1','1-0-2')], d: 1500 },
+    { marks: [], ball: [[0,15,1.5],[29,6,0],6], d: 1000, cap: '左からのサーブ。キッチンのライン上に落ちると…' },
+    { ball: [[29,6,0],[33,5.5,.8],1.2], d: 550, hl: [['kB','ng']], marks: [{ at: [29,6], t: '✕ フォルト', c: 'ng' }] },
+    { hl: [], marks: [], d: 3000,
+      cap: 'サーブ側のミス。相手の点にはならず、サーブ権が相手へ（最初のサーブ側は1人だけなので、すぐサイドアウト）' },
+    { pl: { B1: [45,15], A1: [14,15] }, score: [1,0,1,'B'], tags: { B1: 'サーバー' }, ballAt: [44,15,1.5], d: 3200,
+      marks: [{ who: 'A2', t: '左右はそのまま', c: 'info' }],
+      cap: '手前チームは、相手のサーブの間は今の左右のまま。奥チームは右の人＝サーバー1から' },
+    { marks: [call('B1','0-1-1')], cap: 'コールも入れ替わって、奥チームから見て「0-1-1」', d: 2400 },
 
-    for (let r = 0; r < 70; r++) {
-      const pos = {};
-      ['A','B'].forEach(t => { pos[right[t]] = [BX[t], RIGHT_Y[t]]; pos[left[t]] = [BX[t], LEFT_Y[t]]; });
-      const sy = sideY(serving, server);
-      const callTxt = `${sc[serving]}-${sc[other(serving)]}-${num}`;
-      const hand = [serving === 'A' ? 0 : 44, sy, 1.5];
-      steps.push({ pl: pos, ballAt: hand, marks: [], tags: { [server]: 'サーバー' }, score: [sc.A, sc.B, num, serving], d: 900, ...(r === 0 ? { cap: 'ゲーム開始！ 最初のサーブは「0-0-2」から' } : {}) });
-      steps.push({ marks: [call(server, callTxt)], d: 1100 });
+    /* ② 2バウンドルール */
+    { chapter: '② 2バウンド', snap: true, pl: { A1: [14,15], A2: [-1,5], B1: [45,15], B2: [30.5,5] }, ballAt: [44,15,1.5],
+      score: [1,0,1,'B'], tags: { B1: 'サーバー' }, hl: [], marks: [{ who: 'B2', t: '前にいると…', c: 'ng' }], d: 2800,
+      cap: 'おさらい② 2バウンドルール（→ 04）　まずはダメな例：サーブ側のパートナーが前にいる' },
+    { marks: [call('B1','0-1-1')], d: 1400 },
+    { marks: [], ball: [[44,15,1.5],[8,5,0],7], d: 1100 },
+    { ball: [[8,5,0],[2,4.8,1.6],2.2], d: 420, pl: { A2: [1,4.8] }, marks: [{ at: [8,5], t: '1バウンド目', c: 'info' }] },
+    { ball: [[2,4.8,1.6],[30,6,2.6],4], d: 950, pl: { A2: [7,5.5] }, cap: 'レシーブ側は、わざと前にいる人をねらって返す' },
+    { ball: [[30,6,2.6],[10,12,0],3], d: 800, marks: [{ who: 'B2', t: '✕ 2バウンドルール違反', c: 'ng' }],
+      cap: '✕ サーブ側は、返ってきた球を1回弾ませるまで打てない。ノーバウンドで打ったので反則' },
+    { pl: { B2: [45,5], A1: [-1,15], A2: [14,5] }, score: [1,0,2,'B'], tags: { B2: 'サーバー' }, ballAt: [44,5,1.5], marks: [], d: 3000,
+      cap: 'サーブ側のミス → 左右は動かず、パートナー（サーバー2）が今いる左からサーブ' },
+    { marks: [call('B2','0-1-2'), { who: 'B1', t: '後ろで待つ', c: 'ok' }], cap: '今度は正しい例：サーブ側は2人とも後ろで待つ', d: 2200 },
+    { marks: [], ball: [[44,5,1.5],[8,15,0],7], d: 1100 },
+    { ball: [[8,15,0],[2,15.2,1.6],2.2], d: 420, pl: { A1: [1,15.2] }, marks: [{ at: [8,15], t: '1バウンド目', c: 'info' }] },
+    { ball: [[2,15.2,1.6],[37,8,0],7], d: 1150, pl: { A1: [13.5,14] }, cap: 'レシーブ側は返したら前へ。サーブ側は弾むのを待つ' },
+    { ball: [[37,8,0],[43,7.5,1.6],2.2], d: 420, pl: { B2: [44,7.5] },
+      marks: [{ at: [8,15], t: '1バウンド目', c: 'info' }, { at: [37,8], t: '2バウンド目', c: 'info' }] },
+    { ball: [[43,7.5,1.6],[17,11,0],4.5], d: 1100, pl: { B2: [30,7], B1: [30,14] }, marks: [],
+      cap: '2回弾んだので、ここからはボレーOK。3球目をキッチンに落として2人で前へ' },
+    { ball: [[17,11,0],[14.5,11.5,1],1], d: 400, pl: { A1: [14,11.8] } },
+    { ball: [[14.5,11.5,1],[29.5,13.5,2.4],2.6], d: 750, marks: [{ who: 'B1', t: '◯ ボレーOK', c: 'ok' }] },
+    { ball: [[29.5,13.5,2.4],[6,9.5,0],1.5], d: 700 },
+    { ball: [[6,9.5,0],[1,9,.6],.8], d: 500, score: [1,1,2,'B'], marks: [{ at: [6,9.5], t: 'サーブ側の得点', c: 'ok' }] },
+    { pl: { B2: [45,15], B1: [45,5] }, marks: [], d: 2600, cap: 'サーブ側の得点 → 「1-1-2」。サーバーはパートナーと左右を入れ替わる' },
 
-      const servWin = rnd() < 0.56;
-      const e = servWin ? pick([1,3,5], [4,4,2]) : pick([0,2,4], [2,5,3]);
-      let cur = hand, team = serving;
-      for (let i = 0; i <= e; i++) {
-        const opp = other(team), dir = DIR[team];
-        if (i === e) {
-          if (rnd() < .5) {
-            const y = 3 + rnd() * 14;
-            steps.push({ marks: [], ball: [cur, [22, y, 1.5], 3], d: 750 });
-            steps.push({ ball: [[22, y, 1.5], [22 - dir * 1.5, y, 0], .3], d: 450, marks: [{ at: [22, y], t: '✕ ネット', c: 'ng' }] });
-          } else {
-            const y = 2 + rnd() * 16, x = opp === 'B' ? 47 : -3;
-            steps.push({ marks: [], ball: [cur, [x, y, 0], 7], d: 1050 });
-            steps.push({ ball: [[x, y, 0], [x + dir * 3, y, .2], .5], d: 450, marks: [{ at: [x - dir * 2, y], t: '✕ アウト', c: 'ng' }] });
-          }
-          break;
-        }
-        // 相手コートに入る球
-        let land;
-        if (i === 0) {
-          const ry = sy === RIGHT_Y[serving] ? RIGHT_Y[opp] : LEFT_Y[opp];
-          land = [opp === 'B' ? 34 + rnd() * 6 : 4 + rnd() * 6, ry + (rnd() - .5) * 6];
-        } else {
-          land = [opp === 'B' ? 31 + rnd() * 9 : 4 + rnd() * 9, 2 + rnd() * 16];
-        }
-        const hitter = land[1] < 10 === (opp === 'A') ? right[opp] : left[opp];
-        const hit = [land[0] + dir * 4, land[1] + (rnd() - .5) * 1.5, 2];
-        steps.push({ marks: [], ball: [cur, [land[0], land[1], 0], i < 2 ? 7.5 : 5], d: 1000, pl: { [hitter]: [hit[0], hit[1]] } });
-        steps.push({ ball: [[land[0], land[1], 0], hit, 2], d: 380 });
-        cur = hit; team = opp;
-      }
+    /* ③ キッチン */
+    { chapter: '③ キッチン', snap: true, pl: { A1: [14,15], A2: [14,5], B1: [30,5], B2: [30,15] }, ballAt: [29.5,14.5,1],
+      score: [1,1,2,'B'], tags: {}, hl: KL, marks: [], d: 2800,
+      cap: 'おさらい③ キッチン（→ 05）　ラリーの途中から。4人ともキッチンの前で、柔らかく落とし合う（ディンク）' },
+    { ball: [[29.5,14.5,1],[18,13,0],2], d: 900 },
+    { ball: [[18,13,0],[14.5,13.5,.9],1], d: 380, pl: { A1: [14,13.5] } },
+    { ball: [[14.5,13.5,.9],[26,6,0],2], d: 900 },
+    { ball: [[26,6,0],[29.5,6,.9],1], d: 380, pl: { B1: [30,6] } },
+    { ball: [[29.5,6,.9],[17,6,3],2.5], d: 1000, pl: { A2: [17,5.5] }, cap: 'キッチンに足を入れたまま、ノーバウンドで打つと…' },
+    { ball: [[17,6,3],[30,9,0],1.5], d: 700, hl: [['kA','ng'],['kB','info']], marks: [{ who: 'A2', t: '✕ フォルト', c: 'ng' }],
+      cap: '✕ キッチンの中でボレーするのは反則' },
+    { score: [1,2,2,'B'], d: 2400, cap: 'レシーブ側の反則 → サーブ側の得点「2-1-2」' },
+    { snap: true, pl: { A1: [14,15], A2: [14,5], B1: [30,15], B2: [30,5] }, ballAt: [29.5,5.5,1], hl: KL, marks: [], d: 2000,
+      cap: 'もう一度ディンクから。今度はキッチンで弾んだ球を…' },
+    { ball: [[29.5,5.5,1],[19.5,6,0],2], d: 900 },
+    { ball: [[19.5,6,0],[19,5.8,1],1], d: 450, pl: { A2: [18.5,5.5] } },
+    { ball: [[19,5.8,1],[27,18.5,0],2.5], d: 800, hl: [['kA','ok'],['kB','info']], marks: [{ who: 'A2', t: '◯ 弾んだ後ならOK', c: 'ok' }],
+      cap: '◯ キッチンで弾んだ球なら、中に入って打ってOK' },
+    { ball: [[27,18.5,0],[30,21,.4],.6], d: 500 },
+    { pl: { A2: [14,5] }, score: [1,2,1,'A'], marks: [], d: 2600, cap: 'そのまま決まってレシーブ側の勝ち → サイドアウト。手前チームのサーブ「1-2-1」' },
+    { snap: true, pl: { A1: [14,15], A2: [14,5], B1: [30,15], B2: [30,5] }, ballAt: [29.5,14.5,1], hl: KL, marks: [], d: 2000,
+      cap: '最後は、ディンクの途中でふわっと浮いた球を…' },
+    { ball: [[29.5,14.5,1],[18,14,0],2], d: 900 },
+    { ball: [[18,14,0],[14.5,14,.9],1], d: 380, pl: { A1: [14,14] } },
+    { ball: [[14.5,14,.9],[25.5,13,0],2], d: 900 },
+    { ball: [[25.5,13,0],[29.5,13.5,.9],1], d: 380, pl: { B1: [30,13.5] } },
+    { ball: [[29.5,13.5,.9],[15.5,13,4.2],4], d: 1000, pl: { A1: [14.6,13.2] }, cap: 'ジャンプしてノーバウンドで打ち、その勢いのまま着地すると…' },
+    { ball: [[15.5,13,4.2],[33,9,0],1], d: 700, pl: { A1: [17.5,12.8] }, jump: { A1: 2.5 } },
+    { hl: [['kA','ng'],['kB','info']], marks: [{ at: [17.5,12.8], t: '✕ 着地でキッチン', c: 'ng' }], d: 3000,
+      cap: '✕ 打ったあとでも、ボレーの勢いでキッチンに入ったら反則' },
+    { pl: { A1: [14,13.2] }, score: [1,2,2,'A'], marks: [], hl: [], d: 2400, cap: 'サーブ側の反則 → サーバー2に交代「1-2-2」' },
 
-      // 結果
-      if (servWin) {
-        sc[serving]++;
-        const t = right[serving]; right[serving] = left[serving]; left[serving] = t;
-        steps.push({ d: 1300, score: [sc.A, sc.B, num, serving], cap: `サーブ側の得点 → ${sc[serving]}-${sc[other(serving)]}-${num}（サーバーは左右を移動）` });
-      } else if (num === 1) {
-        num = 2; server = server === right[serving] ? left[serving] : right[serving];
-        steps.push({ d: 1300, score: [sc.A, sc.B, num, serving], cap: `点は入らず、サーバー2に交代 → ${sc[serving]}-${sc[other(serving)]}-2` });
-      } else {
-        serving = other(serving); num = 1; server = right[serving];
-        steps.push({ d: 1300, score: [sc.A, sc.B, num, serving], cap: `サイドアウト → 相手チームのサーブ（コールが入れ替わる）` });
-      }
-      const w = sc.A >= 11 && sc.A - sc.B >= 2 ? 'A' : sc.B >= 11 && sc.B - sc.A >= 2 ? 'B' : null;
-      if (w) {
-        steps.push({ d: 4000, marks: [{ at: [22, 10], t: `ゲーム！ ${w === 'A' ? '手前' : '奥'}チームの勝ち（${sc[w]}-${sc[other(w)]}）`, c: 'ok', z: 6 }],
-          cap: `11点に先に届いて2点差 → ゲーム終了。また 0-0-2 から` });
-        break;
-      }
-      if (servWin) {
-        steps[steps.length - 1].d = 1300;
-      }
-    }
-    return { start: DEF, ballAt: [0,5,1.5], loop: true, courtLabels: true, badges: { A1: '偶', A2: '奇', B1: '偶', B2: '奇' }, steps };
-  }
-  SCN.game = genGame(20261211);
+    /* ④ ポジション */
+    { chapter: '④ ポジション', snap: true, pl: { A1: [-1,15], A2: [-1,5], B1: [30.5,15], B2: [45,5] }, ballAt: [0,15,1.5],
+      score: [1,2,2,'A'], tags: { A1: 'サーバー' }, hl: [], d: 3000,
+      marks: [{ who: 'B1', t: '最初から前', c: 'info' }, { who: 'A2', t: '後ろで待つ', c: 'info' }],
+      cap: 'おさらい④ ポジション（→ 06）　レシーブ側のパートナーは最初から前。サーブ側は2人とも後ろ' },
+    { marks: [call('A1','1-2-2')], d: 1500 },
+    { marks: [], ball: [[0,15,1.5],[36,5,0],7], d: 1100 },
+    { ball: [[36,5,0],[42,4.8,1.6],2.2], d: 420, pl: { B2: [43,4.8] } },
+    { ball: [[42,4.8,1.6],[7,8,0],7], d: 1150, pl: { B2: [30.5,5.5] }, cap: 'レシーバーは深く返して、すぐ前へ' },
+    { ball: [[7,8,0],[1.5,7.5,1.5],2], d: 420, pl: { A2: [.5,7.5] } },
+    { ball: [[1.5,7.5,1.5],[25.5,11,0],4.5], d: 1200, pl: { A2: [13.5,6], A1: [13.5,14] },
+      cap: 'サーブ側は3球目をキッチンに落として、そのすきに2人で前へ' },
+    { ball: [[25.5,11,0],[29.5,11.5,.9],1], d: 400, pl: { B1: [30,11.8] } },
+    { ball: [[29.5,11.5,.9],[18,13,0],2], d: 900, cap: '4人ともキッチンの前。ここからが本番' },
+    { ball: [[18,13,0],[14.5,13.5,.9],1], d: 380, pl: { A1: [14,13.5] } },
+    { ball: [[14.5,13.5,.9],[26,6,0],2], d: 900 },
+    { ball: [[26,6,0],[29.5,6,1],1], d: 380, pl: { B2: [30,6] } },
+    { ball: [[29.5,6,1],[15,7,3],2.2], d: 850, pl: { A2: [14.3,7] } },
+    { ball: [[15,7,3],[34,10,0],.6], d: 550, marks: [{ at: [34,10], t: '◯ 決まった', c: 'ok' }] },
+    { ball: [[34,10,0],[40,10,.5],.8], d: 500 },
+    { score: [2,2,2,'A'], marks: [], d: 2000, cap: 'サーブ側の得点 → 「2-2-2」' },
+    { pl: { A1: [-1,5], A2: [-1,15], B1: [45,15], B2: [30.5,5] }, ballAt: [0,5,1.5], d: 3000,
+      marks: [{ who: 'B1', t: '左右はそのまま', c: 'info' }],
+      cap: 'サーブ側だけ左右を入れ替え。レシーブ側は入れ替えない（受ける人が後ろ、パートナーが前になるだけ）' },
+    { marks: [call('A1','2-2-2')], d: 1400 },
+    { marks: [], ball: [[0,5,1.5],[36,15,0],7], d: 1100 },
+    { ball: [[36,15,0],[42,15.2,1.6],2.2], d: 420, pl: { B1: [43,15.2] } },
+    { ball: [[42,15.2,1.6],[8,13,0],7], d: 1150, pl: { B1: [30.5,14.5] } },
+    { ball: [[8,13,0],[1.5,13.2,1.5],2], d: 420, pl: { A2: [.5,13.2] } },
+    { ball: [[1.5,13.2,1.5],[47,9,0],5], d: 1100, pl: { A2: [6,13] } },
+    { ball: [[47,9,0],[50,9,.2],.5], d: 450, marks: [{ at: [45,9], t: '✕ アウト', c: 'ng' }] },
+    { marks: [{ who: 'B1', t: '入れ替えない', c: 'info' }], d: 2600,
+      cap: 'レシーブ側の勝ち。点は入らないので、レシーブ側は左右を入れ替えない' },
+    { pl: { A1: [-1,5], A2: [14,15], B1: [45,15], B2: [45,5] }, score: [2,2,1,'B'], tags: { B1: 'サーバー' }, ballAt: [44,15,1.5],
+      marks: [call('B1','2-2-1')], d: 3400, cap: 'サーバー2もミスしたのでサイドアウト → 奥チームの右の人からサーブ「2-2-1」' },
+
+    /* ⑤ 偶数・奇数と試合の終わり */
+    { chapter: '⑤ 偶数・奇数', snap: true, pl: { A1: [-1,5], A2: [-1,15], B1: [45,15], B2: [30.5,5] }, ballAt: [0,5,1.5],
+      score: [10,8,1,'A'], tags: { A1: 'サーバー' }, hl: [], marks: [{ at: [22,10], t: '（途中省略）', c: 'line', z: 5 }], d: 2600,
+      cap: 'おさらい⑤ 偶数・奇数と試合の終わり（→ 06・02）　途中を飛ばして、10-8 の場面' },
+    { hl: [['sAR','ok']], marks: [{ who: 'A1', t: '「偶」が右', c: 'ok' }], d: 3200,
+      cap: '手前チームは10点＝偶数 → 最初に右にいた「偶」の人が右にいる。顔の字で確かめよう' },
+    { hl: [], marks: [call('A1','10-8-1')], d: 1500 },
+    { marks: [], ball: [[0,5,1.5],[36,15,0],7], d: 1100 },
+    { ball: [[36,15,0],[42,15.2,1.6],2.2], d: 420, pl: { B1: [43,15.2] } },
+    { ball: [[42,15.2,1.6],[7,6,0],7], d: 1150, pl: { B1: [30.5,14.5] } },
+    { ball: [[7,6,0],[1.5,6,1.5],2], d: 420, pl: { A1: [.5,6] } },
+    { ball: [[1.5,6,1.5],[22,9,1.6],3.5], d: 900 },
+    { ball: [[22,9,1.6],[20.5,9,0],.3], d: 450, marks: [{ at: [22,9], t: '✕ ネット', c: 'ng' }] },
+    { score: [10,8,2,'A'], tags: { A2: 'サーバー' }, marks: [], d: 2200, cap: 'ミス → 左右は動かず、サーバー2に交代' },
+    { pl: { A1: [-1,5], B1: [30.5,15], B2: [45,5] }, ballAt: [0,15,1.5], marks: [call('A2','10-8-2')], d: 2600,
+      cap: 'パートナーが今いる左からサーブ「10-8-2」' },
+    { marks: [], ball: [[0,15,1.5],[36,5,0],7], d: 1100 },
+    { ball: [[36,5,0],[42,4.8,1.6],2.2], d: 420, pl: { B2: [43,4.8] } },
+    { ball: [[42,4.8,1.6],[8,13,0],7], d: 1150, pl: { B2: [30.5,5.5] } },
+    { ball: [[8,13,0],[1.5,13.3,1.5],2], d: 420, pl: { A2: [.5,13.3] } },
+    { ball: [[1.5,13.3,1.5],[38,2,0],5], d: 1100 },
+    { ball: [[38,2,0],[44,1,.4],.8], d: 500, marks: [{ at: [38,2], t: '◯ イン', c: 'ok' }] },
+    { score: [11,8,2,'A'], marks: [{ at: [22,10], t: 'ゲーム！ 手前チームの勝ち（11-8）', c: 'ok', z: 6 }], d: 4500,
+      cap: '11点に先に届いて2点差 → ゲーム！ 最初の①に戻ります' },
+  ]};
+  SCN.game = GAME;
 
   /* ---------- 1つのアニメーションを動かす ---------- */
   function Player(box) {
@@ -391,15 +459,26 @@
     const capSteps = scn.steps.filter(s => s.cap);
     if (stepsBox) stepsBox.innerHTML = capSteps.map(() => '<i></i>').join('');
 
-    let st, i, t0, playing = false, visible = false, raf = null, waitTimer = null;
+    let st, i, t0, playing = false, visible = false, raf = null, waitTimer = null, resumeAt = 0;
+    // 章の切り替えボタン
+    const chapIdx = scn.steps.map((s, j) => s.chapter ? j : -1).filter(j => j >= 0);
+    const prev = box.previousElementSibling, chapsBox = prev && prev.matches('.chaps') ? prev : null;
+    if (chapsBox && chapIdx.length) {
+      chapsBox.innerHTML = chapIdx.map(j => `<button type="button" data-step="${j}">${scn.steps[j].chapter}</button>`).join('');
+      chapsBox.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        resumeAt = +b.dataset.step; stop(); start();
+      });
+    }
     const clone = o => JSON.parse(JSON.stringify(o));
 
-    function reset() {
+    function reset(at = 0) {
       st = { pl: clone(scn.start), from: null, ball: scn.ballAt && scn.ballAt.slice(), marks: [], hl: [], tags: {}, ripple: null, score: null, capIdx: -1 };
-      i = 0; t0 = performance.now(); enter(scn.steps[0]);
+      i = at; t0 = performance.now(); enter(scn.steps[at]);
     }
     function enter(s) {
       if (s.reset) st.pl = clone(scn.start);
+      if (s.snap && s.pl) for (const k in s.pl) st.pl[k] = s.pl[k].slice();
       st.from = clone(st.pl);
       if ('ballAt' in s) st.ball = s.ballAt && s.ballAt.slice();
       if (s.marks) st.marks = s.marks;
@@ -553,9 +632,10 @@
 
       renderBoard();
       if (stepsBox) [...stepsBox.children].forEach((d, j) => d.classList.toggle('on', j <= st.capIdx));
+      if (chapsBox) { const cur = chapIdx.filter(j => j <= i).pop(); [...chapsBox.children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === cur)); }
     }
 
-    function start() { clearTimeout(waitTimer); reset(); playing = true; if (!raf) raf = requestAnimationFrame(tick); }
+    function start() { clearTimeout(waitTimer); reset(resumeAt); playing = true; if (!raf) raf = requestAnimationFrame(tick); }
     function stop() { playing = false; clearTimeout(waitTimer); if (raf) cancelAnimationFrame(raf); raf = null; }
 
     reset(); draw(0, scn.steps[0]);
@@ -570,7 +650,7 @@
         if (visible && !playing) start(); else if (!visible) stop();
       }), { threshold: .35 }).observe(box);
     }
-    const btn = box.querySelector('button');
+    const btn = box.querySelector(':scope > button');
     btn && btn.addEventListener('click', () => { stop(); start(); });
   }
 

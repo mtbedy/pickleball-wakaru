@@ -334,3 +334,9 @@ td small, th small { font-weight: 500; opacity: .8; }
 .sheet-how { display: inline-block; margin-top: 8px; font-size: 13px; opacity: .75; }
 /* 見出しの番号は枠なし */
 .label b.no { display: inline; min-width: 0; height: auto; padding: 0; border: 0; border-radius: 0; margin-right: .7em; font-size: 1em; }
+/* おさらい：章の切り替えボタン */
+.chaps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chaps button { font: inherit; font-size: 14px; font-weight: 700; color: var(--bg); background: transparent; border: 1.5px solid rgba(244,241,234,.4); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.chaps button:hover { border-color: var(--lime); }
+.chaps button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--deep); }
+@media (max-width: 640px) { .chaps { gap: 6px; } .chaps button { font-size: 12.5px; padding: 5px 10px; } }
