@@ -110,10 +110,9 @@ const FACILITIES = {
     const place = $('#fPlace').value;
     const kinds = [...document.querySelectorAll('.ftype[aria-pressed="true"]')].map(b => b.dataset.kind);
     const byPlace = (pref.list || []).map((f, i) => [f, i]).filter(([f]) => place === 'all' || f.place.includes(place));
-    // 各ボタンに件数を表示
-    document.querySelectorAll('.fcount').forEach(el => { el.textContent = byPlace.filter(([f]) => f.kind === el.dataset.count).length + 'か所'; });
-    const items = byPlace.filter(([f]) => kinds.includes(f.kind));
-    countEl.textContent = kinds.length ? `${pref.name}：${items.length}か所` : '探している施設の種類を、上から1つ以上選んでください。';
+    // 何も選んでいないときは全部表示
+    const items = kinds.length ? byPlace.filter(([f]) => kinds.includes(f.kind)) : byPlace;
+    countEl.textContent = `${pref.name}：${items.length}か所` + (kinds.length ? '' : '（すべての種類）');
     // グループごとにまとめる（一覧での位置は、そのグループの最初の施設の位置）
     const blocks = [], seen = {};
     items.forEach(it => {

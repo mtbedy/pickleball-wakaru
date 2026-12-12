@@ -101,3 +101,14 @@ button.ftype[aria-pressed="true"] .fcheck::after { content: ""; position: absolu
 .fcount { position: absolute; right: 12px; bottom: 10px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
 @media (max-width: 860px) { .ftype-list { grid-template-columns: 1fr; } .ftype-q { font-size: 17px; } .ftype-q small { display: block; margin: 2px 0 0; } }
 .fac-types { margin: 26px 0 18px; }
+/* 選択カード：最初はグレー、押すと色が付く */
+button.ftype { padding-right: 16px; }
+button.ftype[aria-pressed="false"] { background: #f1efe9; border: 2px solid #d8d4ca; filter: grayscale(1); opacity: .75; }
+button.ftype[aria-pressed="false"]:hover { opacity: 1; filter: grayscale(.4); }
+button.ftype[aria-pressed="true"] { box-shadow: 0 6px 16px rgba(13,59,46,.18); transform: translateY(-2px); }
+/* スマホ：都道府県と屋内/屋外を1行に */
+@media (max-width: 640px) {
+  .fac-tools { flex-wrap: nowrap; gap: 10px; }
+  .fac-tools label { flex: 1 1 0; min-width: 0; }
+  .fac-tools select { width: 100%; font-size: 14px; padding: 8px 8px; }
+}

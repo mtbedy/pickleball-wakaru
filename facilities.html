@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=20261213i">
-<link rel="stylesheet" href="css/facilities.css?v=20261212q">
+<link rel="stylesheet" href="css/style.css?v=20261212r">
+<link rel="stylesheet" href="css/facilities.css?v=20261212r">
 </head>
 <body>
 
@@ -41,22 +41,19 @@
   </section>
 
   <section class="fac-types" aria-labelledby="ftypeQ">
-    <h2 id="ftypeQ" class="ftype-q">どんな施設を探していますか？<small>いくつでも選べます</small></h2>
+    <h2 id="ftypeQ" class="ftype-q">どんな施設を探していますか？<small>カードを押して選んでください（いくつでも選べます）</small></h2>
     <div class="ftype-list">
-    <button type="button" class="ftype k-court" data-kind="court" aria-pressed="true">
+    <button type="button" class="ftype k-court" data-kind="court" aria-pressed="false">
       <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5zM10.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/></svg></span>
       <div><b>仲間だけで借りる</b><p>コートを貸し切って、友人・同僚と自由にプレー。4人そろえばすぐ始められます。</p></div>
-      <span class="fcheck" aria-hidden="true"></span><span class="fcount" data-count="court"></span>
     </button>
-    <button type="button" class="ftype k-lesson" data-kind="lesson" aria-pressed="true">
+    <button type="button" class="ftype k-lesson" data-kind="lesson" aria-pressed="false">
       <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M5.5 20c0-3.8 2.9-6.3 6.5-6.3s6.5 2.5 6.5 6.3z"/></svg></span>
       <div><b>ひとりで参加OK</b><p>体験会や教室。ルールや打ち方を教えてもらえるので、まずは1人で試したい人に。</p></div>
-      <span class="fcheck" aria-hidden="true"></span><span class="fcount" data-count="lesson"></span>
     </button>
-    <button type="button" class="ftype k-play" data-kind="play" aria-pressed="true">
+    <button type="button" class="ftype k-play" data-kind="play" aria-pressed="false">
       <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 3.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4.6 4.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9.2 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 14.8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>
       <div><b>遊びで試せる</b><p>アミューズメント施設。ほかのスポーツと一緒に、10分ほど気軽にさわってみたい人に。</p></div>
-      <span class="fcheck" aria-hidden="true"></span><span class="fcount" data-count="play"></span>
     </button>
     </div>
   </section>
@@ -96,6 +93,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/facilities.js?v=20261212p"></script>
+<script src="js/facilities.js?v=20261212r"></script>
 </body>
 </html>
