@@ -84,3 +84,20 @@
 .fac-group .b-links a { font-size: 12px; font-weight: 700; color: var(--green); }
 .fac-group .fac-src { margin-top: 4px; }
 .flash { box-shadow: 0 0 0 3px var(--clay); }
+/* 種類を選ぶボタン（複数選択） */
+.fac-types { display: block; }
+.ftype-q { font-size: 20px; font-weight: 900; color: var(--green); margin: 0 0 10px; }
+.ftype-q small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 10px; }
+.ftype-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+button.ftype { position: relative; font: inherit; text-align: left; cursor: pointer; width: 100%; padding-right: 42px; transition: opacity .2s, filter .2s, transform .15s, background .2s; }
+button.ftype:hover { transform: translateY(-2px); }
+button.ftype:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+button.ftype[aria-pressed="false"] { background: #f1efe9; border-style: dashed; filter: grayscale(.9); opacity: .6; }
+.fcheck { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 6px; border: 2px solid currentColor; color: var(--green); background: #fff; }
+.k-lesson .fcheck { color: var(--clay); }
+.k-play .fcheck { color: #b58e00; }
+button.ftype[aria-pressed="true"] .fcheck { background: currentColor; }
+button.ftype[aria-pressed="true"] .fcheck::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.fcount { position: absolute; right: 12px; bottom: 10px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+@media (max-width: 860px) { .ftype-list { grid-template-columns: 1fr; } .ftype-q { font-size: 17px; } .ftype-q small { display: block; margin: 2px 0 0; } }
+.fac-types { margin: 26px 0 18px; }

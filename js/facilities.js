@@ -107,11 +107,13 @@ const FACILITIES = {
 
   function render() {
     const pref = FACILITIES[$('#pref').value];
-    const kind = $('#fKind').value, place = $('#fPlace').value;
-    const items = (pref.list || []).map((f, i) => [f, i]).filter(([f]) =>
-      (kind === 'all' || f.kind === kind) &&
-      (place === 'all' || f.place.includes(place)));
-    countEl.textContent = `${pref.name}：${items.length}か所`;
+    const place = $('#fPlace').value;
+    const kinds = [...document.querySelectorAll('.ftype[aria-pressed="true"]')].map(b => b.dataset.kind);
+    const byPlace = (pref.list || []).map((f, i) => [f, i]).filter(([f]) => place === 'all' || f.place.includes(place));
+    // 各ボタンに件数を表示
+    document.querySelectorAll('.fcount').forEach(el => { el.textContent = byPlace.filter(([f]) => f.kind === el.dataset.count).length + 'か所'; });
+    const items = byPlace.filter(([f]) => kinds.includes(f.kind));
+    countEl.textContent = kinds.length ? `${pref.name}：${items.length}か所` : '探している施設の種類を、上から1つ以上選んでください。';
     // グループごとにまとめる（一覧での位置は、そのグループの最初の施設の位置）
     const blocks = [], seen = {};
     items.forEach(it => {
@@ -141,7 +143,11 @@ const FACILITIES = {
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
   }
 
-  ['#pref', '#fKind', '#fPlace'].forEach(s => $(s).addEventListener('change', () => {
+  document.querySelectorAll('.ftype').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    render();
+  }));
+  ['#pref', '#fPlace'].forEach(s => $(s).addEventListener('change', () => {
     const pref = FACILITIES[$('#pref').value];
     if (map) map.setView(pref.center, pref.zoom);
     render();
