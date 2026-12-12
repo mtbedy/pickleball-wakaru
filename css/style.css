@@ -327,3 +327,4 @@ td small, th small { font-weight: 500; opacity: .8; }
 .site-footer .contact { display: inline-block; margin-top: 6px; padding: 6px 18px; border-radius: 99px; background: var(--lime); color: var(--green); font-weight: 900; text-decoration: none; }
 .site-footer .contact::after { content: " →"; }
 .site-footer .contact:hover { background: var(--bg); }
+.pr-mini { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 4px; background: var(--green); color: var(--bg); font-size: 10px; letter-spacing: .05em; }
