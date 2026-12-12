@@ -340,3 +340,11 @@ td small, th small { font-weight: 500; opacity: .8; }
 .chaps button:hover { border-color: var(--lime); }
 .chaps button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--deep); }
 @media (max-width: 640px) { .chaps { gap: 6px; } .chaps button { font-size: 12.5px; padding: 5px 10px; } }
+/* 職場：スマホでは「必要なのは、／この4つだけ」の右に一式カード */
+@media (max-width: 860px) {
+  .biz-need-head { flex-wrap: nowrap; align-items: center; }
+  .biz-need-head h3 br.biz-br { display: inline; }
+  .biz-need-head h3 { font-size: 18px; line-height: 1.4; }
+  .biz-need-head .biz-cost { flex: none; padding: 8px 12px; }
+  .biz-need-head .biz-cost b { font-size: 21px; }
+}
