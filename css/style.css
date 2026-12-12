@@ -322,3 +322,8 @@ td small, th small { font-weight: 500; opacity: .8; }
 .anim, .board, .sheet-thumb, .lightbox { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .sheet-thumb img, .lightbox img { -webkit-touch-callout: default; }
 .sheet-thumb:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
+
+/* ===== お問い合わせフォームへのリンク ===== */
+.site-footer .contact { display: inline-block; margin-top: 6px; padding: 6px 18px; border-radius: 99px; background: var(--lime); color: var(--green); font-weight: 900; text-decoration: none; }
+.site-footer .contact::after { content: " →"; }
+.site-footer .contact:hover { background: var(--bg); }
