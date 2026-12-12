@@ -60,3 +60,6 @@
 .ftype.k-lesson b { color: var(--clay); }
 .ftype p { font-size: 13px; line-height: 1.6; margin: 2px 0 0; }
 @media (max-width: 640px) { .fac-types { grid-template-columns: 1fr; } }
+.fac-src { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.fac-src a { font-weight: 700; color: var(--clay); }
+.fac-src small { margin-left: 4px; }
