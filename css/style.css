@@ -57,7 +57,7 @@ a { color: inherit; }
 .toc a small { display: block; font-family: var(--display); color: var(--clay); font-size: 22px; }
 
 /* ---------- ルールのセクション ---------- */
-.rule { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 5vw; padding: 100px 6vw; }
+.rule { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 5vw; padding: 80px 6vw; }
 .rule.dark { background: var(--green); color: var(--bg); }
 .rule.flip .text { order: 2; }
 .rule h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 900; line-height: 1.3; margin: 10px 0 18px; }
@@ -95,7 +95,7 @@ a { color: inherit; }
 .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; background: var(--c); }
 
 /* ---------- 偶数・奇数ルール ---------- */
-.evenodd { background: var(--green); color: var(--bg); padding: 0 6vw 100px; }
+.evenodd { background: var(--green); color: var(--bg); padding: 0 6vw 80px; }
 .evenodd > div { background: var(--deep); border-radius: 24px; padding: 36px; max-width: 980px; margin: 0 auto; }
 .evenodd .label { color: var(--lime); }
 .evenodd h3 { font-size: clamp(20px, 2.4vw, 28px); margin: 8px 0 12px; }
@@ -109,7 +109,7 @@ th small { font-size: 11px; }
 td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 
 /* ---------- よくある勘違い ---------- */
-.faq { padding: 100px 6vw; max-width: 1000px; margin: 0 auto; }
+.faq { padding: 80px 6vw; max-width: 1000px; margin: 0 auto; }
 .faq h2, .sheet h2, .soon h2 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 900; line-height: 1.3; margin: 10px 0 28px; }
 .faq-list { display: grid; gap: 12px; }
 .faq details { background: #fff; border-radius: 16px; padding: 0 22px; }
@@ -121,7 +121,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .disclaimer { margin-top: 28px; font-size: 13px; line-height: 1.9; color: var(--muted); border-left: 4px solid var(--lime); padding-left: 14px; }
 
 /* ---------- まとめ画像 ---------- */
-.sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; padding: 100px 6vw; background: #ebe6da; }
+.sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; padding: 80px 6vw; background: #ebe6da; }
 .sheet p { line-height: 1.9; }
 .sheet-thumb { border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(13,59,46,.18); transition: transform .3s; width: 100%; max-width: 560px; justify-self: center; }
 .sheet-thumb img { width: 100%; }
@@ -132,7 +132,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--lime); color: var(--green); font-size: 24px; cursor: pointer; }
 
 /* ---------- これから ---------- */
-.soon { padding: 100px 6vw; }
+.soon { padding: 80px 6vw; }
 .soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .soon-card { border: 2px dashed rgba(13,59,46,.25); border-radius: 18px; padding: 22px; }
 .soon-card i { font-style: normal; font-family: var(--display); color: var(--clay); font-size: 14px; }
@@ -146,7 +146,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .site-footer .small { font-size: 12px; opacity: .7; }
 
 /* ---------- 初心者向けローカルルール ---------- */
-.local { background: var(--lime); padding: 100px 6vw; }
+.local { background: var(--lime); padding: 80px 6vw; }
 .local h2 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 900; line-height: 1.3; margin: 10px 0 16px; }
 .local .lead { max-width: 760px; line-height: 1.9; margin-bottom: 32px; }
 .local-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -158,7 +158,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .local-card dd { font-weight: 700; }
 .local-card p { margin-top: 12px; font-size: 13px; line-height: 1.8; color: var(--muted); }
 .note-local { margin-top: 24px; font-size: 14px; font-weight: 700; line-height: 1.8; }
-@media (max-width: 860px) { .local { padding: 64px 5vw; } }
+@media (max-width: 860px) { .local { padding: 48px 5vw; } }
 
 /* ---------- 用語集 ---------- */
 .words { padding: 0 6vw 90px; }
@@ -185,7 +185,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .verdict.ng { background: #e5484d; color: #fff; }
 
 /* ---------- 1ゲーム通し ---------- */
-.game { padding: 100px 6vw; background: var(--deep); color: var(--bg); }
+.game { padding: 80px 6vw; background: var(--deep); color: var(--bg); }
 .game .label { color: var(--lime); }
 .game-head { max-width: 760px; margin-bottom: 28px; }
 .game-head p { line-height: 1.9; opacity: .9; }
@@ -196,7 +196,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .eo-static td.hit { background: var(--lime); color: var(--green); font-weight: 900; }
 .eo-why { margin-top: 14px; font-size: 14px; line-height: 1.9; background: rgba(212,242,58,.1); border-left: 4px solid var(--lime); padding: 12px 16px; }
 /* ---------- 会社で始める ---------- */
-.biz { padding: 100px 6vw; background: var(--clay); color: #fff; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.biz { padding: 80px 6vw; background: var(--clay); color: #fff; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
 .biz .label { color: var(--lime); }
 .biz h2 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 900; line-height: 1.35; margin: 10px 0 18px; }
 .biz-head p { line-height: 1.9; }
@@ -211,7 +211,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .biz-cost b { display: block; font-size: 34px; color: var(--lime); font-weight: 900; }
 .biz-cost small { font-size: 12.5px; }
 .biz .note { font-size: 12px; color: var(--muted); line-height: 1.8; }
-@media (max-width: 860px) { .biz { grid-template-columns: 1fr; padding: 64px 5vw; } }
+@media (max-width: 860px) { .biz { grid-template-columns: 1fr; padding: 48px 5vw; } }
 .biz-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 .biz-links small { width: 100%; font-size: 12px; font-weight: 700; color: var(--muted); }
 .biz-links a { text-decoration: none; font-weight: 900; font-size: 14px; color: var(--green); background: var(--lime); border-radius: 99px; padding: 6px 16px; }
@@ -222,7 +222,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
 .soon-card .go { display: inline-block; margin-top: 10px; font-weight: 900; color: var(--clay); }
 /* ---------- 09 慣れてきたら ---------- */
 .adv-note { display: block; margin-top: 6px; font-size: 13px; opacity: .8; }
-.adv { padding: 100px 6vw; background: var(--green); color: var(--bg); }
+.adv { padding: 80px 6vw; background: var(--green); color: var(--bg); }
 .adv-head { max-width: 760px; margin-bottom: 34px; }
 .adv-head h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 900; line-height: 1.3; margin: 10px 0 14px; }
 .adv-head p { line-height: 1.9; opacity: .9; }
@@ -252,9 +252,9 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
   .gnav a[aria-current="page"] { background: linear-gradient(transparent 60%, var(--lime) 60%); }
   html { scroll-padding-top: 92px; }
   .hero { min-height: auto; padding-top: 120px; }
-  .rule, .faq, .sheet, .soon, .forms, .game { padding: 64px 5vw; }
-  .words { padding: 0 5vw 64px; }
-  .evenodd { padding: 0 5vw 64px; }
+  .rule, .faq, .sheet, .soon, .forms, .game { padding: 48px 5vw; }
+  .words { padding: 0 5vw 48px; }
+  .evenodd { padding: 0 5vw 48px; }
   .evenodd > div { padding: 24px 18px; }
   .anim { border-radius: 18px; margin: 0 -2vw; }
   .board { font-size: 19px; top: 4px; padding: 1px 10px 3px; border-radius: 8px; }
@@ -347,4 +347,13 @@ td small, th small { font-weight: 500; opacity: .8; }
   .biz-need-head h3 { font-size: 18px; line-height: 1.4; }
   .biz-need-head .biz-cost { flex: none; padding: 8px 12px; }
   .biz-need-head .biz-cost b { font-size: 21px; }
+}
+/* スマホ：偶数・奇数の表を横スクロールなしで */
+@media (max-width: 640px) {
+  .evenodd > div { padding: 24px 16px; }
+  .evenodd table { min-width: 0; font-size: 14px; }
+  .evenodd th, .evenodd td { padding: 10px 4px; }
+  .evenodd th { font-size: 12px; line-height: 1.4; }
+  .evenodd th br { display: inline; }
+  .evenodd .eo-n { display: block; font-size: 11px; opacity: .75; }
 }
