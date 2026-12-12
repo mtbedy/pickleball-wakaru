@@ -127,3 +127,4 @@
 .product .ph img, .product .ph svg { transition: transform .25s; }
 .product .ph.photo img { max-height: 112px; margin-bottom: 18px; }
 .product .ph > a > svg { margin-bottom: 14px; }
+.pr-badge { z-index: 3; background: #fff; }
