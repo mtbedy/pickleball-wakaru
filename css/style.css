@@ -281,3 +281,39 @@ html.tn-on { scroll-padding-top: calc(var(--hh, 52px) + 64px); }
 .tn-chip.on b { color: var(--lime); }
 .tn-prog { position: absolute; left: 0; bottom: -1px; height: 3px; width: calc(var(--p) * 100%); background: var(--clay); }
 @media (prefers-reduced-motion: reduce) { .tn-bar, .tn-chip { transition: none; } }
+/* ===== 見出しの番号・改行・補足 ===== */
+.label b.no { display: inline-grid; place-items: center; min-width: 2.2em; height: 2.2em; padding: 0 .3em; margin-right: .6em; border-radius: 99px; border: 2px solid currentColor; font-family: var(--display); font-size: .82em; letter-spacing: 0; vertical-align: middle; }
+/* 見出しは文節のまとまりで折り返す（スマホで「では／ボレー禁止」のように切れないように） */
+.nb { display: inline-block; }
+h1, h2, h3 { text-wrap: balance; word-break: auto-phrase; }
+.sub { display: block; font-size: .86em; font-weight: 500; opacity: .8; margin-top: 2px; }
+td small, th small { font-weight: 500; opacity: .8; }
+
+/* ===== さあ、はじめよう：持ち方・打ち方のひとこと ===== */
+.soon { padding-bottom: 56px; }
+.soon-howto { margin-top: 20px; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
+.soon-howto b { color: var(--green); margin-right: .8em; }
+.soon-howto a { color: var(--clay); font-weight: 700; }
+
+/* ===== 職場：見出しの右に総額、各項目の右に目安 ===== */
+.biz-need-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.biz-need-head h3 { margin: 0; }
+.biz-need-head .biz-cost { margin: 0; padding: 8px 16px; text-align: right; }
+.biz-need-head .biz-cost small { display: block; font-size: 11.5px; }
+.biz-need-head .biz-cost b { font-size: 24px; line-height: 1.2; }
+.biz-need li { grid-template-columns: 38px 1fr auto; }
+.biz-need li .price { grid-column: 3; grid-row: 1 / span 2; font-style: normal; font-weight: 900; font-size: 14px; color: var(--clay); white-space: nowrap; padding-left: 6px; }
+.biz-need li span { grid-column: 2; }
+.biz-links { margin-top: 18px; }
+
+@media (max-width: 860px) {
+  /* スマホでは<br>を使わず、文節単位で自然に折り返す */
+  h2 br, h3 br { display: none; }
+  .rule h2, .adv-head h2 { font-size: 26px; }
+  .biz h2, .local h2, .sheet h2, .soon h2, .words h2, .forms h2, .game h2 { font-size: 24px; }
+  /* スコアボードはコートに重ねず、図の上に置く */
+  .board:not([hidden]) { position: static; transform: none; display: table; margin: 8px auto 6px; font-size: 17px; padding: 1px 10px 3px; }
+  .board small { font-size: 8.5px; }
+  .biz-need { padding: 20px 16px; }
+  .biz-need li .price { font-size: 12.5px; }
+}
