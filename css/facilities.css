@@ -15,11 +15,7 @@
 .fac-map { height: 420px; border-radius: 20px; overflow: hidden; border: 2px solid var(--green); z-index: 0; }
 .map-error { padding: 20px; }
 .pin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid var(--green); font-weight: 900; font-size: 14px; }
-.pin.e3 span { background: var(--lime); }
-.pin.e2 span { background: #ffe3a3; }
-.pin.e1 span { background: #ffd0c4; }
 .pin span { line-height: 1; }
-.pin span > b { transform: rotate(45deg); display: block; }
 .leaflet-popup-content { font-family: var(--round); font-size: 13px; line-height: 1.6; }
 
 .fac-count { margin: 22px 0 10px; font-weight: 900; }
@@ -43,3 +39,24 @@
   .ease-legend { margin-left: 0; }
   .fac-list { grid-template-columns: 1fr; }
 }
+
+/* ===== 種類：仲間だけで借りる／ひとりで参加OK ===== */
+.pin span { width: 34px; height: 34px; }
+.pin span svg { width: 18px; height: 18px; transform: rotate(45deg); fill: currentColor; }
+.pin.k-court span { background: var(--green); color: var(--lime); border-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.pin.k-lesson span { background: var(--clay); color: #fff; border-color: #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.fac-head .kind.k-court { background: var(--green); }
+.fac-head .kind.k-lesson { background: var(--clay); }
+.pop-kind { display: inline-block; font-size: 11px; font-weight: 900; color: #fff; border-radius: 99px; padding: 1px 8px; margin-bottom: 2px; }
+.pop-kind.k-court { background: var(--green); }
+.pop-kind.k-lesson { background: var(--clay); }
+.fac-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.ftype { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 14px 16px; border: 2px solid var(--green); }
+.ftype.k-lesson { border-color: var(--clay); }
+.ftype .ficon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: var(--lime); }
+.ftype.k-lesson .ficon { background: var(--clay); color: #fff; }
+.ftype .ficon svg { width: 22px; height: 22px; fill: currentColor; }
+.ftype b { font-size: 16px; font-weight: 900; color: var(--green); }
+.ftype.k-lesson b { color: var(--clay); }
+.ftype p { font-size: 13px; line-height: 1.6; margin: 2px 0 0; }
+@media (max-width: 640px) { .fac-types { grid-template-columns: 1fr; } }

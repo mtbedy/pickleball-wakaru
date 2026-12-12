@@ -58,7 +58,12 @@ const FACILITIES = {
 
 (() => {
   const EASE = { 3: ['◎', 'とりやすい', 'e3'], 2: ['○', 'ふつう', 'e2'], 1: ['△', '日が限られる', 'e1'] };
-  const KIND = { court: 'コート貸切', lesson: '体験会・教室' };
+  const KIND = { court: '仲間だけで借りる', lesson: 'ひとりで参加OK' };
+  // 地図ピンのアイコン：仲間＝2人、ひとり＝1人
+  const ICON = {
+    court: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5zM10.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/></svg>',
+    lesson: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M5.5 20c0-3.8 2.9-6.3 6.5-6.3s6.5 2.5 6.5 6.3z"/></svg>'
+  };
   const $ = s => document.querySelector(s);
   const listEl = $('#facList'), countEl = $('#facCount');
   let map = null, markers = [];
@@ -69,7 +74,7 @@ const FACILITIES = {
     const e = EASE[f.ease];
     return `<article class="fac" data-i="${i}">
       <div class="fac-head">
-        <span class="kind">${KIND[f.kind]}</span><span class="ease ${e[2]}">${e[0]} ${e[1]}</span>
+        <span class="kind k-${f.kind}">${KIND[f.kind]}</span><span class="ease ${e[2]}">${e[0]} ${e[1]}</span>
         <h3>${f.name} <a class="hp" href="${f.hp}" target="_blank" rel="noopener">公式HP</a></h3><p class="area">${f.area}</p>
       </div>
       <dl>
@@ -103,8 +108,8 @@ const FACILITIES = {
       markers.forEach(m => m.remove()); markers = [];
       items.forEach(([f, i]) => {
         const e = EASE[f.ease];
-        const icon = L.divIcon({ className: 'pin ' + e[2], html: `<span><b>${e[0]}</b></span>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
-        const m = L.marker(f.ll, { icon }).addTo(map).bindPopup(`<b>${f.name}</b><br>${f.fee}<br><a href="#fac-${i}" data-jump="${i}">一覧で見る</a>`);
+        const icon = L.divIcon({ className: 'pin k-' + f.kind, html: `<span>${ICON[f.kind]}</span>`, iconSize: [34, 34], iconAnchor: f.kind === 'lesson' ? [17, 17] : [17, 34], popupAnchor: [0, f.kind === 'lesson' ? -16 : -32] });
+        const m = L.marker(f.ll, { icon }).addTo(map).bindPopup(`<span class="pop-kind k-${f.kind}">${KIND[f.kind]}</span><br><b>${f.name}</b><br>${f.fee}<br>取りやすさ：${e[0]} ${e[1]}<br><a href="#fac-${i}" data-jump="${i}">一覧で見る</a>`);
         m._facIndex = i; markers.push(m);
       });
     }
