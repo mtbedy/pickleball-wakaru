@@ -317,3 +317,8 @@ td small, th small { font-weight: 500; opacity: .8; }
   .biz-need { padding: 20px 16px; }
   .biz-need li .price { font-size: 12.5px; }
 }
+
+/* ===== 長押しで文字が選択されないように（アニメの図・まとめ画像） ===== */
+.anim, .board, .sheet-thumb, .lightbox { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.sheet-thumb img, .lightbox img { -webkit-touch-callout: default; }
+.sheet-thumb:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }

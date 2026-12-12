@@ -6,5 +6,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // まとめ画像の拡大表示
 const lightbox = document.getElementById('lightbox');
-document.getElementById('sheetOpen').addEventListener('click', () => lightbox.showModal());
+const sheetOpen = document.getElementById('sheetOpen');
+sheetOpen.addEventListener('click', () => lightbox.showModal());
+sheetOpen.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightbox.showModal(); } });
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
