@@ -19,3 +19,18 @@ if (heroDemo) {
   }), { threshold: .4 });
   hio.observe(heroDemo.querySelector('.hd-stage'));
 }
+
+// 上部メニューの現在地：まとめ画像より前は「ルール」、まとめ画像、その後は「さあ、はじめよう」
+(() => {
+  const nav = [...document.querySelectorAll('.gnav a')];
+  const sheet = document.getElementById('sheet'), soon = document.getElementById('soon');
+  if (!nav.length || !sheet || !soon) return;
+  let cur = -1;
+  const update = () => {
+    const y = innerHeight * .4;
+    const i = soon.getBoundingClientRect().top <= y ? 2 : sheet.getBoundingClientRect().top <= y ? 1 : 0;
+    if (i === cur) return; cur = i;
+    nav.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+})();

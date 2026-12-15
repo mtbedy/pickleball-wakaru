@@ -22,9 +22,10 @@ a { color: inherit; }
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: rgba(244,241,234,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .logo { font-weight: 900; font-size: 15px; text-decoration: none; }
 .logo b, .logo-sm b { background: var(--lime); padding: 0 6px; border-radius: 4px; }
-.gnav a { text-decoration: none; font-size: 13px; margin-left: 20px; font-weight: 700; }
+.gnav a { text-decoration: none; font-size: 13px; margin-left: 10px; font-weight: 700; padding: 4px 12px; border: 1.5px solid transparent; border-radius: 99px; transition: border-color .25s, background .25s; }
 .gnav a small { font-size: .85em; color: var(--muted); }
-.gnav a:hover { background: linear-gradient(transparent 60%, var(--lime) 60%); }
+.gnav a:hover { background: rgba(212,242,58,.45); }
+.gnav a[aria-current] { border-color: var(--green); background: var(--lime); }
 
 /* ---------- 共通 ---------- */
 .label { font-family: var(--round); font-weight: 900; letter-spacing: .12em; font-size: 14px; color: var(--clay); }
@@ -248,8 +249,7 @@ td.hit { color: var(--green); background: var(--lime); font-weight: 900; }
   .site-header { flex-direction: column; align-items: stretch; gap: 6px; padding: 9px 14px 7px; }
   .logo { font-size: 13px; }
   .gnav { display: flex; justify-content: space-between; border-top: 1px solid rgba(13,59,46,.1); padding-top: 6px; }
-  .gnav a { margin: 0; font-size: 12.5px; padding: 3px 4px; }
-  .gnav a[aria-current="page"] { background: linear-gradient(transparent 60%, var(--lime) 60%); }
+  .gnav a { margin: 0; font-size: 12.5px; padding: 2px 9px; }
   html { scroll-padding-top: 92px; }
   .hero { min-height: auto; padding-top: 120px; }
   .rule, .faq, .sheet, .soon, .forms, .game { padding: 48px 5vw; }
