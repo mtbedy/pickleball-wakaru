@@ -385,3 +385,5 @@ td small, th small { font-weight: 500; opacity: .8; }
   .rule, .faq, .sheet, .soon, .local, .game, .biz, .adv, .forms { padding-top: 36px; padding-bottom: 36px; }
   .words, .evenodd, .toc { padding-bottom: 36px; }
 }
+.hero { padding-top: 96px; }
+@media (max-width: 860px) { .hero { padding-top: 104px; } }
