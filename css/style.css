@@ -376,3 +376,12 @@ td small, th small { font-weight: 500; opacity: .8; }
   .hd-bubble { right: 96px; top: -74px; font-size: 13.5px; padding: 8px 12px; border-radius: 14px; white-space: normal; width: 13.5em; }
 }
 @media (prefers-reduced-motion: reduce) { .hd-mascot, .hd-bubble { transform: none; opacity: 1; } }
+
+/* 見出しの上の余白を詰める（各セクションの上下の余白） */
+.rule, .faq, .sheet, .soon, .local, .game, .biz, .adv, .forms { padding-top: 56px; padding-bottom: 56px; }
+.words, .evenodd, .toc { padding-bottom: 56px; }
+.hero { padding-bottom: 50px; }
+@media (max-width: 860px) {
+  .rule, .faq, .sheet, .soon, .local, .game, .biz, .adv, .forms { padding-top: 36px; padding-bottom: 36px; }
+  .words, .evenodd, .toc { padding-bottom: 36px; }
+}
