@@ -74,6 +74,16 @@
   const call = (who, t) => ({ who, t: t + '！', c: 'call' });
 
   const SCN = {
+    // トップのサンプル：サーブ側のパートナーが前にいて、リターンをボレー → 2バウンドルール違反でNG（文字は最小限）
+    hero: { start: { ...DEF, A2: [13.5,14], B2: [31,5] }, ballAt: [0,5,1.5], loop: true, steps: [
+      { ballAt: [0,5,1.5], marks: [], d: 900 },
+      { ball: [[0,5,1.5],[37,15,0],7], d: 1100 },
+      { ball: [[37,15,0],[43,15.5,2],2.5], d: 400, pl: { B1: [44,15.5] } },
+      { ball: [[43,15.5,2],[14,13.6,3],2], d: 950, pl: { B1: [33,15] } },
+      { ball: [[14,13.6,3],[36,8,0],3.5], d: 850, pl: { A2: [14,13.8] } },
+      { ball: [[36,8,0],[41,6.5,.8],1.2], d: 500, marks: [{ who: 'A2', t: '✕ NG', c: 'ng' }] },
+      { d: 2800 },
+    ]},
     rally: { start: { A1: [13,5], A2: [13,15], B1: [31,15], B2: [31,5] }, ballAt: [13.5,6,1.5], loop: true, steps: [
       { ball: [[13.5,6,1.5],[25,13,0],3.5], d: 900, pl: { B1: [30,13.5] } },
       { ball: [[25,13,0],[29.5,13.5,1.2],.8], d: 350 },
@@ -680,7 +690,7 @@
         if (visible && !playing) start(); else if (!visible) stop();
       }), { threshold: .35 }).observe(box);
     }
-    const btn = box.querySelector(':scope > button');
+    const btn = box.querySelector(':scope > button, :scope > .bar > button');
     btn && btn.addEventListener('click', () => { stop(); start(); });
   }
 
